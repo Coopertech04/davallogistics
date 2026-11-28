@@ -32,7 +32,7 @@ export default function About() {
               align="left"
               eyebrow="About Daval Logistics"
               title="Your Journey Matters to Us."
-              description="Daval Logistics provides executive transportation solutions designed around customer needs, comfort and reliability. Based at Benin Airport in Benin City, we serve travellers who value a smooth, dependable and professional journey — whether it's an airport pickup, a corporate engagement or private travel."
+              description="Daval Logistics provides dependable executive transportation, airport transfers and private travel in Benin City. Based at Benin Airport, we serve travellers who value a smooth, comfortable and professional journey."
             />
             <p className="mt-5 text-charcoal/70 leading-relaxed">
               We believe transportation is more than moving from one place to another. It's about

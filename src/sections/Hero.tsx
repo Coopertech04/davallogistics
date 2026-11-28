@@ -17,14 +17,26 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden bg-[#061D3A] text-white">
-      <img
-        src="/Hero%20image.png"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-[58%_center] md:object-center"
-        loading="eager"
-        decoding="async"
-      />
+      <picture>
+        <source
+          media="(max-width: 640px)"
+          srcSet="/optimized/hero/hero-mobile.webp"
+          type="image/webp"
+        />
+        <img
+          src="/optimized/hero/hero-1440.webp"
+          srcSet="/optimized/hero/hero-640.webp 640w, /optimized/hero/hero-960.webp 960w, /optimized/hero/hero-1440.webp 1440w, /optimized/hero/hero-1774.webp 1774w"
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width="1774"
+          height="887"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[58%_center] md:object-center"
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-black/10"
@@ -56,8 +68,8 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg md:text-xl">
-            Experience comfortable, reliable and professional transportation with Daval
-            Logistics. From airport transfers to executive journeys, we make every trip seamless.
+            Experience dependable executive transport in Benin City, airport transfers from Benin
+            Airport and comfortable private journeys with Daval Logistics.
           </p>
 
           <p className="mt-4 flex items-center gap-2 text-sm font-medium text-white/75">

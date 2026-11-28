@@ -14,11 +14,11 @@ import {
   X,
 } from 'lucide-react';
 import { whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
-
-interface VehicleImage {
-  src: string;
-  alt: string;
-}
+import {
+  optimizedVehicleImageUrl,
+  vehicleImageSrcSet,
+  type VehicleImage,
+} from '@/lib/images';
 
 interface FleetVehicle {
   id: string;
@@ -44,40 +44,58 @@ const VEHICLES: FleetVehicle[] = [
       {
         src: '/images/Chevrolet-suburban/Side%20profile%20-%20Copy.png',
         alt: 'Chevrolet Suburban side profile',
+        width: 1595,
+        height: 986,
       },
       {
         src: '/images/Chevrolet-suburban/Back%20exterior.png',
         alt: 'Chevrolet Suburban rear exterior',
+        width: 1086,
+        height: 1448,
       },
       {
         src: '/images/Chevrolet-suburban/Rear%20view.png',
         alt: 'Chevrolet Suburban rear view',
+        width: 1086,
+        height: 1448,
       },
     ],
     interiorImages: [
       {
         src: '/images/Chevrolet-suburban/Front%20Interior%201.jpg',
         alt: 'Chevrolet Suburban front interior',
+        width: 4000,
+        height: 3000,
       },
       {
         src: '/images/Chevrolet-suburban/Fron%20interior%202.jpg',
         alt: 'Chevrolet Suburban front cabin interior',
+        width: 4000,
+        height: 3000,
       },
       {
         src: '/images/Chevrolet-suburban/Front%20interior%204.jpg',
         alt: 'Chevrolet Suburban front interior detail',
+        width: 4000,
+        height: 3000,
       },
       {
         src: '/images/Chevrolet-suburban/Back%20interior%201.png',
         alt: 'Chevrolet Suburban rear interior',
+        width: 1448,
+        height: 1086,
       },
       {
         src: '/images/Chevrolet-suburban/Dashboard.jpg',
         alt: 'Chevrolet Suburban dashboard',
+        width: 4000,
+        height: 3000,
       },
       {
         src: '/images/Chevrolet-suburban/Seats.png',
         alt: 'Chevrolet Suburban passenger seats',
+        width: 1448,
+        height: 1086,
       },
     ],
   },
@@ -89,13 +107,38 @@ const VEHICLES: FleetVehicle[] = [
     passengerCapacity: 4,
     services: ['Executive Travel', 'Private Trips', 'City Travel'],
     exteriorImages: [
-      { src: '/Lexus/Full%20view.png', alt: 'Lexus full exterior view' },
+      {
+        src: '/Lexus/Full%20view.png',
+        alt: 'Lexus full exterior view',
+        width: 1448,
+        height: 1086,
+      },
     ],
     interiorImages: [
-      { src: '/Lexus/Front%20interiors.jpg', alt: 'Lexus front interior' },
-      { src: '/Lexus/Front%20interior%202.jpg', alt: 'Lexus front cabin interior' },
-      { src: '/Lexus/Back%20interiors.jpg', alt: 'Lexus rear interior' },
-      { src: '/Lexus/Dashboard.png', alt: 'Lexus dashboard' },
+      {
+        src: '/Lexus/Front%20interiors.jpg',
+        alt: 'Lexus front interior',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Lexus/Front%20interior%202.jpg',
+        alt: 'Lexus front cabin interior',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Lexus/Back%20interiors.jpg',
+        alt: 'Lexus rear interior',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Lexus/Dashboard.png',
+        alt: 'Lexus dashboard',
+        width: 1448,
+        height: 1086,
+      },
     ],
   },
   {
@@ -106,14 +149,44 @@ const VEHICLES: FleetVehicle[] = [
     passengerCapacity: 7,
     services: ['Executive Travel', 'Airport Transfers', 'Private Travel'],
     exteriorImages: [
-      { src: '/Toyota-prado/Exterior-full.jpg', alt: 'Toyota Prado full exterior view' },
-      { src: '/Toyota-prado/Exterior%20sides.png', alt: 'Toyota Prado side exterior' },
-      { src: '/Toyota-prado/Exterior%20rear%20view.jpg', alt: 'Toyota Prado rear exterior' },
+      {
+        src: '/Toyota-prado/Exterior-full.jpg',
+        alt: 'Toyota Prado full exterior view',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Toyota-prado/Exterior%20sides.png',
+        alt: 'Toyota Prado side exterior',
+        width: 1086,
+        height: 1448,
+      },
+      {
+        src: '/Toyota-prado/Exterior%20rear%20view.jpg',
+        alt: 'Toyota Prado rear exterior',
+        width: 4000,
+        height: 3000,
+      },
     ],
     interiorImages: [
-      { src: '/Toyota-prado/Interior%20Dashboard.jpg', alt: 'Toyota Prado dashboard' },
-      { src: '/Toyota-prado/Interior%20back.jpg', alt: 'Toyota Prado rear interior' },
-      { src: '/Toyota-prado/Interior%20sides.jpg', alt: 'Toyota Prado side interior' },
+      {
+        src: '/Toyota-prado/Interior%20Dashboard.jpg',
+        alt: 'Toyota Prado dashboard',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Toyota-prado/Interior%20back.jpg',
+        alt: 'Toyota Prado rear interior',
+        width: 4000,
+        height: 3000,
+      },
+      {
+        src: '/Toyota-prado/Interior%20sides.jpg',
+        alt: 'Toyota Prado side interior',
+        width: 4000,
+        height: 3000,
+      },
     ],
   },
 ];
@@ -169,10 +242,15 @@ function FleetGallery() {
             >
               <div className="relative h-48 w-full bg-cool-grey sm:h-[200px]">
                 <img
-                  src={vehicle.exteriorImages[0].src}
+                  src={optimizedVehicleImageUrl(vehicle.exteriorImages[0].src, 960)}
+                  srcSet={vehicleImageSrcSet(vehicle.exteriorImages[0])}
+                  sizes="(min-width: 1280px) 368px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, calc(100vw - 3rem)"
                   alt={vehicle.exteriorImages[0].alt}
+                  width={vehicle.exteriorImages[0].width}
+                  height={vehicle.exteriorImages[0].height}
                   className="absolute inset-0 h-full w-full object-cover object-center"
-                  loading="lazy"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
                   decoding="async"
                 />
               </div>
@@ -432,8 +510,15 @@ function VehicleDetailsDialog({
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
               key={selectedImage.src}
-              src={selectedImage.src}
+              src={optimizedVehicleImageUrl(
+                selectedImage.src,
+                Math.min(960, selectedImage.width),
+              )}
+              srcSet={vehicleImageSrcSet(selectedImage)}
+              sizes="(max-width: 672px) calc(100vw - 2rem), 672px"
               alt={selectedImage.alt}
+              width={selectedImage.width}
+              height={selectedImage.height}
               className="absolute inset-0 h-full w-full object-cover object-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -517,8 +602,10 @@ function VehicleDetailsDialog({
                         }`}
                       >
                         <img
-                          src={image.src}
+                          src={optimizedVehicleImageUrl(image.src, 192)}
                           alt=""
+                          width={image.width}
+                          height={image.height}
                           className="h-full w-full object-cover"
                           loading="lazy"
                           decoding="async"

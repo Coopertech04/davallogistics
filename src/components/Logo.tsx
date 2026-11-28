@@ -10,8 +10,10 @@ export default function Logo({ variant = 'dark', className = '' }: LogoProps) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
       <img
-        src="/logo-transparent.png"
+        src="/optimized/logo-mark.png"
         alt="Daval Logistics DL logo"
+        width="128"
+        height="126"
         className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
       />
       <div className="leading-tight">

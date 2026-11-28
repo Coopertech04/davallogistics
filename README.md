@@ -61,29 +61,12 @@ Configured in `tailwind.config.js` and `src/index.css`.
 - Telephone links use the `tel:` format.
 - Contact constants live in `src/lib/constants.ts`.
 
-## Enquiry Form & Future Automation
+## Enquiry Form
 
-The enquiry form (`src/pages/EnquiryPage.tsx`) submits via a clean service in
-`src/lib/enquiryService.ts`. The intended future workflow is:
-
-1. Customer completes the form.
-2. Frontend validates the data.
-3. Enquiry is submitted to a backend endpoint.
-4. Enquiry is saved in a database (e.g. Supabase).
-5. n8n receives the enquiry.
-6. The business owner receives a WhatsApp notification.
-
-To enable real submissions, set an environment variable:
-
-```bash
-VITE_ENQUIRY_API_ENDPOINT=https://your-backend-endpoint
-```
-
-Set this variable in the local development environment or the Vercel project's environment
-settings, then rebuild/redeploy. Vite `VITE_` variables are included in browser code; do not put
-secrets in them. During development, the form displays a simulated-development response if no
-endpoint is configured. In production, it reports that online submissions are unavailable and
-provides a WhatsApp/telephone fallback rather than claiming the enquiry was sent.
+The enquiry form (`src/pages/EnquiryPage.tsx`) validates the visitor's details in the browser,
+then opens a prefilled WhatsApp message for **+234 803 493 9814**. Visitors review the message and
+press Send in WhatsApp to complete the enquiry. Form data is not submitted to or stored on a
+server.
 
 ## Fleet Page
 
@@ -98,17 +81,20 @@ The Locate Us section embeds a Google Maps search for **Benin Airport, Benin Cit
 an initial reference. Replace the embed source in `src/sections/LocateUs.tsx` with the verified
 business pin once supplied.
 
-## Images
+## Images & Performance
 
-Vehicle photographs are served from `public/`; the homepage hero uses the local `Hero image.png`
-asset. Keep vehicle galleries mapped to the correct vehicle folders and use public asset paths.
+Original vehicle photographs remain in `public/` for full-size viewing. Responsive WebP variants
+are served from `public/optimized/` in vehicle cards and galleries; the homepage hero uses
+responsive WebP variants while retaining `Hero image.png` as the original. Keep gallery images
+mapped to the correct vehicle folders and preserve the matching generated variants when replacing
+or adding photographs.
 
 ## Deployment
 
 The project builds with `npm run build` into `dist/`. `vercel.json` rewrites application routes to
-the Vite entry point so `/fleet` and `/enquiry` work when opened directly. Configure
-`VITE_ENQUIRY_API_ENDPOINT` in Vercel before launch if online form submissions should reach a
-backend. No environment files or backend credentials are included in the repository.
+the Vite entry point so `/fleet` and `/enquiry` work when opened directly. Page metadata is updated
+for the home, fleet and enquiry routes; the About and Services navigation links target sections
+on the home page. `public/robots.txt` and `public/sitemap.xml` expose the crawlable routes.
 
 ## Notes for Further Development
 
