@@ -61,6 +61,18 @@ const VEHICLES: FleetVehicle[] = [
         width: 1086,
         height: 1448,
       },
+      {
+        src: '/images/Chevrolet-suburban/Main%20exterior.png',
+        alt: 'Chevrolet Suburban main exterior view',
+        width: 1277,
+        height: 1232,
+      },
+      {
+        src: '/images/Chevrolet-suburban/Main%20exterior%20%282%29.png',
+        alt: 'Chevrolet Suburban additional exterior view',
+        width: 1086,
+        height: 1448,
+      },
     ],
     interiorImages: [
       {
@@ -112,6 +124,36 @@ const VEHICLES: FleetVehicle[] = [
       {
         src: '/Lexus/Full%20view.png',
         alt: 'Lexus full exterior view',
+        width: 1448,
+        height: 1086,
+      },
+      {
+        src: '/Lexus/Exterior%20view.png',
+        alt: 'Lexus exterior view',
+        width: 1086,
+        height: 1448,
+      },
+      {
+        src: '/Lexus/Exterior%20view%202.png',
+        alt: 'Lexus second exterior view',
+        width: 1086,
+        height: 1448,
+      },
+      {
+        src: '/Lexus/Exterior%20views%203.png',
+        alt: 'Lexus third exterior view',
+        width: 1448,
+        height: 1086,
+      },
+      {
+        src: '/Lexus/Exterior%20views%204.png',
+        alt: 'Lexus fourth exterior view',
+        width: 1086,
+        height: 1448,
+      },
+      {
+        src: '/Lexus/Exterior%20views%205.png',
+        alt: 'Lexus fifth exterior view',
         width: 1448,
         height: 1086,
       },
