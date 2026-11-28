@@ -19,8 +19,8 @@ export function optimizedVehicleImageUrl(source: string, width: number): string 
   return `/optimized/gallery/${imageName}-w${width}.webp`;
 }
 
-export function vehicleImageSrcSet(image: VehicleImage): string {
-  return VEHICLE_IMAGE_WIDTHS.filter((width) => width <= image.width)
+export function vehicleImageSrcSet(image: VehicleImage, maxWidth = Infinity): string {
+  return VEHICLE_IMAGE_WIDTHS.filter((width) => width <= image.width && width <= maxWidth)
     .map((width) => `${optimizedVehicleImageUrl(image.src, width)} ${width}w`)
     .join(', ');
 }

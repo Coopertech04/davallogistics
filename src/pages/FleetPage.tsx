@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -31,6 +31,8 @@ interface FleetVehicle {
   specifications?: string[];
   availabilityStatus?: string;
 }
+
+const VEHICLE_MODAL_IMAGE_SIZES = '(max-width: 672px) calc(100vw - 2rem), 672px';
 
 const VEHICLES: FleetVehicle[] = [
   {
@@ -427,13 +429,29 @@ function VehicleDetailsDialog({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const galleryImages = [...vehicle.exteriorImages, ...vehicle.interiorImages];
+  const galleryImages = useMemo(
+    () => [...vehicle.exteriorImages, ...vehicle.interiorImages],
+    [vehicle],
+  );
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [loadedImageSrc, setLoadedImageSrc] = useState<string | null>(null);
   const selectedImage = galleryImages[selectedImageIndex];
+  const isSelectedImageLoaded = loadedImageSrc === selectedImage.src;
 
   useEffect(() => {
     setSelectedImageIndex(0);
   }, [vehicle.id]);
+
+  useEffect(() => {
+    if (!isSelectedImageLoaded || galleryImages.length < 2) return;
+
+    const nextImage = galleryImages[(selectedImageIndex + 1) % galleryImages.length];
+    const preloadImage = new Image();
+    preloadImage.sizes = VEHICLE_MODAL_IMAGE_SIZES;
+    preloadImage.srcset = vehicleImageSrcSet(nextImage, 960);
+    preloadImage.src = optimizedVehicleImageUrl(nextImage.src, Math.min(960, nextImage.width));
+    preloadImage.decoding = 'async';
+  }, [galleryImages, isSelectedImageLoaded, selectedImageIndex]);
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
@@ -507,6 +525,13 @@ function VehicleDetailsDialog({
         className="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
       >
         <div className="relative aspect-video overflow-hidden bg-[#071F3D]">
+          {!isSelectedImageLoaded && (
+            <div
+              className="absolute inset-0 animate-pulse bg-[#123B64]"
+              role="status"
+              aria-label="Loading vehicle photo"
+            />
+          )}
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
               key={selectedImage.src}
@@ -514,14 +539,18 @@ function VehicleDetailsDialog({
                 selectedImage.src,
                 Math.min(960, selectedImage.width),
               )}
-              srcSet={vehicleImageSrcSet(selectedImage)}
-              sizes="(max-width: 672px) calc(100vw - 2rem), 672px"
+              srcSet={vehicleImageSrcSet(selectedImage, 960)}
+              sizes={VEHICLE_MODAL_IMAGE_SIZES}
               alt={selectedImage.alt}
               width={selectedImage.width}
               height={selectedImage.height}
               className="absolute inset-0 h-full w-full object-cover object-center"
+              loading="eager"
+              fetchPriority={selectedImageIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              onLoad={() => setLoadedImageSrc(selectedImage.src)}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              animate={{ opacity: isSelectedImageLoaded ? 1 : 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             />
