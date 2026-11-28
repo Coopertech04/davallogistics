@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #202936;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0B56AA;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    font-family: 'Manrope', system-ui, sans-serif;
+    transition: all 0.2s ease;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .btn-primary {
+    background-color: #08428C;
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background-color: #0B56AA;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: #08428C;
+    border: 1.5px solid #08428C;
+  }
+  .btn-secondary:hover {
+    background-color: #08428C;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .btn-whatsapp {
+    background-color: #25D366;
+    color: #ffffff;
+  }
+  .btn-whatsapp:hover {
+    background-color: #1ebe5b;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-light {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+  }
+  .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
