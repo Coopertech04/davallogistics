@@ -30,6 +30,11 @@ const PAGE_METADATA = {
     description:
       'Plan executive transport, airport transfers or private travel in Benin City. Send your trip details directly to Daval Logistics on WhatsApp.',
   },
+  contact: {
+    title: 'Contact Daval Logistics | Benin Airport & Benin City Transport',
+    description:
+      'Contact Daval Logistics at Benin Airport, Benin City, Edo State via phone, WhatsApp, email, or our direct message form.',
+  },
 } as const;
 
 function updateMeta(selector: string, value: string) {
@@ -48,11 +53,13 @@ export default function RouteMetadata() {
         ? PAGE_METADATA.fleet
         : normalizedPath === '/enquiry'
           ? PAGE_METADATA.enquiry
-          : section === 'about'
-            ? PAGE_METADATA.about
-            : section === 'services'
-              ? PAGE_METADATA.services
-              : PAGE_METADATA.home;
+          : normalizedPath === '/contact'
+            ? PAGE_METADATA.contact
+            : section === 'about'
+              ? PAGE_METADATA.about
+              : section === 'services'
+                ? PAGE_METADATA.services
+                : PAGE_METADATA.home;
     const canonicalPath = normalizedPath === '/' ? '/' : `${normalizedPath}/`;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 

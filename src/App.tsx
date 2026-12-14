@@ -6,6 +6,7 @@ import HomePage from '@/pages/HomePage';
 
 const FleetPage = lazy(() => import('@/pages/FleetPage'));
 const EnquiryPage = lazy(() => import('@/pages/EnquiryPage'));
+const ContactPage = lazy(() => import('@/pages/ContactPage'));
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/fleet" element={<FleetPage />} />
             <Route path="/enquiry" element={<EnquiryPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </Suspense>

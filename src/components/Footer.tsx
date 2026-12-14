@@ -48,6 +48,11 @@ export default function Footer() {
                   </li>
                 )
               )}
+              <li>
+                <Link to="/enquiry" className="hover:text-white transition-colors">
+                  Trip Enquiry Form
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -101,9 +106,14 @@ export default function Footer() {
                   WhatsApp Us
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-brand-hover shrink-0" />
-                <span>{CONTACT.email}</span>
+              <li>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="flex items-center gap-3 hover:text-white transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-brand-hover shrink-0" />
+                  <span>{CONTACT.email}</span>
+                </a>
               </li>
             </ul>
           </div>

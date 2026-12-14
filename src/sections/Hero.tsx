@@ -4,19 +4,33 @@ import {
   ArrowRight,
   CalendarCheck,
   MapPin,
+  MessageCircle,
   Plane,
   ShieldCheck,
 } from 'lucide-react';
+import { whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
+
+const HIGHLIGHTS = [
+  {
+    label: 'Based at Benin Airport',
+    detail: 'Fast pickups across Benin City & Edo State',
+    Icon: Plane,
+  },
+  {
+    label: 'Executive SUV & Luxury Fleet',
+    detail: 'Chevrolet Suburban, Lexus & Toyota Prado',
+    Icon: ShieldCheck,
+  },
+  {
+    label: 'Direct Concierge Booking',
+    detail: 'Instant confirmation via WhatsApp or phone',
+    Icon: CalendarCheck,
+  },
+];
 
 export default function Hero() {
-  const trustIndicators = [
-    { label: 'Professional Executive Transport', Icon: ShieldCheck },
-    { label: 'Airport Transfers & Long-Distance Travel', Icon: Plane },
-    { label: 'Flexible Travel Arrangements', Icon: CalendarCheck },
-  ];
-
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#061D3A] text-white">
+    <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#061D3A] text-white">
       <picture>
         <source
           media="(max-width: 640px)"
@@ -37,75 +51,83 @@ export default function Hero() {
           decoding="async"
         />
       </picture>
+
+      {/* Directional contrast overlays */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-black/10"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(4,16,34,0.94)_0%,rgba(6,29,58,0.82)_38%,rgba(6,29,58,0.45)_66%,rgba(4,16,34,0.22)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,14,30,0.94)_0%,rgba(6,29,58,0.84)_33%,rgba(6,29,58,0.52)_61%,rgba(3,14,30,0.18)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,14,30,0.28)_0%,transparent_32%,rgba(3,14,30,0.12)_64%,rgba(3,14,30,0.58)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,34,0.38)_0%,transparent_28%,rgba(4,16,34,0.18)_62%,rgba(4,16,34,0.84)_100%)]"
       />
 
-      <div className="container-page relative z-10 w-full py-32 md:py-40">
+      {/* Main hero content */}
+      <div className="container-page relative z-10 flex flex-1 items-center pt-28 pb-12 md:pt-36 md:pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.25, 0.1, 0.25, 1.0] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <div className="inline-flex max-w-full items-center rounded-full border border-white/25 bg-[#061D3A]/45 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/90 shadow-sm backdrop-blur-sm sm:text-xs sm:tracking-[0.18em]">
-            Executive Transport &amp; Premium Vehicle Hire
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-[#061D3A]/60 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#A8CCF8] backdrop-blur-md sm:text-xs">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#4A96F0]" aria-hidden="true" />
+            <span>Benin Airport &middot; Benin City, Edo State</span>
           </div>
 
-          <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]">
             Executive Transport,
             <br />
-            <span className="text-[#4A96F0]">Redefined.</span>
+            <span className="text-[#5EA4F5]">Driven With Care.</span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg md:text-xl">
-            Experience dependable executive transport in Benin City, airport transfers from Benin
-            Airport and comfortable private journeys with Daval Logistics.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg md:text-xl">
+            Chauffeur-driven SUVs and executive vehicles for Benin Airport transfers, corporate
+            travel, and private journeys across Edo State and beyond.
           </p>
 
-          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-white/75">
-            <MapPin className="h-4 w-4 shrink-0 text-[#4A96F0]" aria-hidden="true" />
-            Benin Airport, Benin City, Edo State
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               to="/fleet"
-              className="btn btn-primary min-h-12 !bg-[#0D4A91] px-6 text-base shadow-lg shadow-black/20 hover:!bg-[#0B56AA]"
+              className="btn btn-primary min-h-12 !bg-[#0D4A91] px-6 text-base shadow-lg shadow-black/25 hover:!bg-[#0B56AA]"
             >
               Explore Our Fleet
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/enquiry"
-              className="btn btn-outline-light min-h-12 border-white/50 bg-white/[0.08] px-6 text-base backdrop-blur-sm hover:bg-white/[0.16]"
+              to="/contact"
+              className="btn btn-outline-light min-h-12 border-white/45 bg-white/[0.08] px-6 text-base backdrop-blur-sm hover:bg-white/[0.16]"
             >
-              Make an Enquiry
+              Contact &amp; Book
             </Link>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 md:flex-row md:flex-wrap md:gap-x-7">
-            {trustIndicators.map(({ label, Icon }) => (
-              <div key={label} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#78B2F7] backdrop-blur-sm">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="max-w-52 text-sm font-medium leading-5 text-white/90">
-                  {label}
-                </span>
-              </div>
-            ))}
+            <a
+              href={whatsappLink(WHATSAPP_MESSAGES.booking)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp min-h-12 px-6 text-base shadow-lg shadow-black/20"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp Us
+            </a>
           </div>
         </motion.div>
+      </div>
+
+      {/* Bottom quick-facts bar */}
+      <div className="relative z-10 border-t border-white/15 bg-[#041428]/70 backdrop-blur-md">
+        <div className="container-page grid gap-4 py-5 md:grid-cols-3 md:gap-6">
+          {HIGHLIGHTS.map(({ label, detail, Icon }) => (
+            <div key={label} className="flex items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-[#78B2F7]">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-heading text-sm font-bold text-white">{label}</p>
+                <p className="truncate text-xs text-white/70">{detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
