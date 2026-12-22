@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
@@ -10,13 +10,14 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isFleetPage = location.pathname === '/fleet';
   const darkHeader = isFleetPage || !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -24,11 +25,20 @@ export default function Navbar() {
     setOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   const handleSectionClick = (e: React.MouseEvent, sectionId: string) => {
     setOpen(false);
     e.preventDefault();
     if (location.pathname !== '/') {
-      window.location.assign(`/#${sectionId}`);
+      navigate(`/#${sectionId}`);
       return;
     }
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -104,7 +114,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           type="button"
-          className={`lg:hidden p-2 rounded-lg transition-colors ${
+          className={`lg:hidden flex h-11 w-11 items-center justify-center rounded-lg transition-colors ${
             darkHeader ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-cool-grey'
           }`}
           onClick={() => setOpen((v) => !v)}
@@ -123,7 +133,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className={`lg:hidden overflow-hidden border-t ${
+            className={`lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t ${
               isFleetPage ? 'border-white/10 bg-[#071F3D]' : 'border-cool-grey bg-white'
             }`}
           >

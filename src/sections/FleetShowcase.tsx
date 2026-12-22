@@ -147,10 +147,10 @@ function FleetPreviewCard({
             type="button"
             onClick={() => setView('exterior')}
             aria-pressed={view === 'exterior'}
-            className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
               view === 'exterior'
                 ? 'bg-white text-navy'
-                : 'text-white/80 hover:text-white'
+                : 'text-white/85 hover:text-white'
             }`}
           >
             Exterior
@@ -159,10 +159,10 @@ function FleetPreviewCard({
             type="button"
             onClick={() => setView('interior')}
             aria-pressed={view === 'interior'}
-            className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
               view === 'interior'
                 ? 'bg-white text-navy'
-                : 'text-white/80 hover:text-white'
+                : 'text-white/85 hover:text-white'
             }`}
           >
             Interior
@@ -202,7 +202,7 @@ function FleetPreviewCard({
           ))}
         </ul>
 
-        <div className="mt-auto grid grid-cols-2 gap-2.5 pt-6">
+        <div className="mt-auto grid grid-cols-1 gap-2.5 pt-6 min-[360px]:grid-cols-2">
           <Link
             to="/enquiry"
             state={getVehicleEnquiryState(vehicle.name)}

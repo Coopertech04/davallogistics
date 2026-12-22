@@ -21,7 +21,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Logo variant="light" />
-            <p className="mt-4 text-sm leading-relaxed text-silver-blue/80">
+            <p className="mt-4 text-sm leading-relaxed text-silver-blue/85">
               Executive transportation and personalized travel solutions, based at Benin Airport,
               Benin City. Comfortable, dependable and designed around your journey.
             </p>
@@ -29,9 +29,9 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
+            <h2 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
               Navigation
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {NAV_LINKS.map((link) =>
                 link.to ? (
@@ -42,9 +42,9 @@ export default function Footer() {
                   </li>
                 ) : (
                   <li key={link.label}>
-                    <a href={`/#${link.sectionId}`} className="hover:text-white transition-colors">
+                    <Link to={`/#${link.sectionId}`} className="hover:text-white transition-colors">
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 )
               )}
@@ -58,9 +58,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
+            <h2 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
               Services
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {SERVICES.map((s) => (
                 <li key={s}>
@@ -78,9 +78,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
+            <h2 className="font-heading text-white text-sm font-semibold uppercase tracking-wider mb-4">
               Contact
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-brand-hover shrink-0" />
@@ -119,7 +119,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silver-blue/70">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silver-blue/80 text-center sm:text-left">
           <p>&copy; {year} Daval Logistics. All rights reserved.</p>
           <p>Benin Airport, Benin City, Edo State, Nigeria</p>
         </div>

@@ -40,7 +40,7 @@ export default function LocateUs() {
               src={MAPS_EMBED_SRC}
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: '400px' }}
+              className="min-h-[300px] w-full border-0 sm:min-h-[400px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

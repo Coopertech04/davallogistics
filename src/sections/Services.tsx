@@ -10,36 +10,44 @@ import {
 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import { whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
-import { optimizedVehicleImageUrl } from '@/lib/images';
+import { optimizedImageSrcSet, optimizedVehicleImageUrl } from '@/lib/images';
 
 const SERVICES = [
   {
     icon: Plane,
     title: 'Airport Transfers',
-    text: 'Reliable pickups and drop-offs at Benin Airport timed to your flight schedule, so your arrival and departure run smoothly.',
+    text: 'Reliable airport pickup and drop-off at Benin Airport in Benin City, timed to your flight schedule so every arrival and departure runs smoothly.',
     image: '/images/Chevrolet-suburban/Main%20exterior.png',
     imageAlt: 'Chevrolet Suburban ready for Benin Airport transfers',
+    width: 1277,
+    height: 1232,
   },
   {
     icon: Briefcase,
     title: 'Executive Transportation',
-    text: 'Discreet, punctual travel for executives, visiting guests and dignitaries who expect refined comfort on every journey.',
+    text: 'Discreet, punctual chauffeur service and executive car hire for leaders, visiting guests and dignitaries who expect refined comfort.',
     image: '/Lexus/Front%20interiors.jpg',
     imageAlt: 'Lexus executive leather cabin interior',
+    width: 4000,
+    height: 3000,
   },
   {
     icon: Lock,
     title: 'Private Transportation',
-    text: 'Chauffeur-driven private travel tailored to your personal itinerary, family trips, and special occasions across Edo State.',
+    text: 'Chauffeur-driven private transportation in Benin City tailored to your personal itinerary, family trips, and special occasions across Edo State.',
     image: '/Toyota-prado/Exterior%20rear%20view.jpg',
     imageAlt: 'Toyota Prado SUV for private journeys',
+    width: 4000,
+    height: 3000,
   },
   {
     icon: Building2,
     title: 'Corporate Travel',
-    text: 'Dependable, recurring transport arrangements for organisations, visiting delegations and corporate teams.',
+    text: 'Dependable, recurring transport arrangements for organisations, visiting delegations and corporate teams across Benin City and Edo State.',
     image: '/images/Chevrolet-suburban/Back%20interior%201.png',
     imageAlt: 'Spacious Chevrolet Suburban rear seating for corporate travel',
+    width: 1448,
+    height: 1086,
   },
 ];
 
@@ -67,7 +75,11 @@ export default function Services() {
               <div className="relative h-52 overflow-hidden bg-navy sm:col-span-2 sm:h-auto">
                 <img
                   src={optimizedVehicleImageUrl(service.image, 960)}
+                  srcSet={optimizedImageSrcSet(service.image)}
+                  sizes="(min-width: 1280px) 224px, (min-width: 768px) 19vw, (min-width: 640px) 38vw, calc(100vw - 2rem)"
                   alt={service.imageAlt}
+                  width={service.width}
+                  height={service.height}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"

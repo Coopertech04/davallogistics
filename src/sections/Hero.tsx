@@ -1,36 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  CalendarCheck,
-  MapPin,
-  MessageCircle,
-  Plane,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
-
-const HIGHLIGHTS = [
-  {
-    label: 'Based at Benin Airport',
-    detail: 'Fast pickups across Benin City & Edo State',
-    Icon: Plane,
-  },
-  {
-    label: 'Executive SUV & Luxury Fleet',
-    detail: 'Chevrolet Suburban, Lexus & Toyota Prado',
-    Icon: ShieldCheck,
-  },
-  {
-    label: 'Direct Concierge Booking',
-    detail: 'Instant confirmation via WhatsApp or phone',
-    Icon: CalendarCheck,
-  },
-];
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#061D3A] text-white">
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#061D3A] text-white">
       <picture>
         <source
           media="(max-width: 640px)"
@@ -63,19 +38,14 @@ export default function Hero() {
       />
 
       {/* Main hero content */}
-      <div className="container-page relative z-10 flex flex-1 items-center pt-28 pb-12 md:pt-36 md:pb-16">
+      <div className="container-page relative z-10 w-full pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-[#061D3A]/60 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#A8CCF8] backdrop-blur-md sm:text-xs">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#4A96F0]" aria-hidden="true" />
-            <span>Benin Airport &middot; Benin City, Edo State</span>
-          </div>
-
-          <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+          <h1 className="font-heading text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl sm:leading-[1.05] md:text-6xl lg:text-[4.25rem]">
             Executive Transport,
             <br />
             <span className="text-[#5EA4F5]">Driven With Care.</span>
@@ -111,23 +81,6 @@ export default function Hero() {
             </a>
           </div>
         </motion.div>
-      </div>
-
-      {/* Bottom quick-facts bar */}
-      <div className="relative z-10 border-t border-white/15 bg-[#041428]/70 backdrop-blur-md">
-        <div className="container-page grid gap-4 py-5 md:grid-cols-3 md:gap-6">
-          {HIGHLIGHTS.map(({ label, detail, Icon }) => (
-            <div key={label} className="flex items-center gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-[#78B2F7]">
-                <Icon className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-heading text-sm font-bold text-white">{label}</p>
-                <p className="truncate text-xs text-white/70">{detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

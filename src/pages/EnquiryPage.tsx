@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -66,6 +66,21 @@ export default function EnquiryPage() {
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const enquiryPrepared = useRef(false);
 
+  useEffect(() => {
+    if (!preset) return;
+    setForm((prev) => ({
+      ...prev,
+      serviceRequired: preset.service ?? prev.serviceRequired,
+      vehiclePreference: preset.vehiclePreference ?? prev.vehiclePreference,
+      additionalInfo: preset.additionalInfo ?? prev.additionalInfo,
+    }));
+    setWhatsappUrl(null);
+    enquiryPrepared.current = false;
+  }, [preset]);
+
+  const now = new Date();
+  const todayLocal = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
   const update = (field: keyof EnquiryFormData, value: string) => {
     setForm((f) => ({ ...f, [field]: value }));
     setErrors((e) => ({ ...e, [field]: undefined }));
@@ -113,7 +128,7 @@ export default function EnquiryPage() {
   };
 
   const inputBase =
-    'w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-silver-blue transition-colors focus:outline-none focus:ring-2 focus:ring-brand/30';
+    'w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/30';
 
   const fieldClass = (hasError?: string) =>
     `${inputBase} ${hasError ? 'border-red-400 focus:ring-red-200' : 'border-silver-blue/50 focus:border-brand'}`;
@@ -162,8 +177,9 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.fullName)}
                       placeholder="e.g. John Doe"
                       aria-invalid={!!errors.fullName}
+                      aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                     />
-                    {errors.fullName && <FieldError msg={errors.fullName} />}
+                    {errors.fullName && <FieldError id="fullName-error" msg={errors.fullName} />}
                   </div>
 
                   {/* Phone */}
@@ -180,14 +196,15 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.phone)}
                       placeholder="e.g. +234 803 000 0000"
                       aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? 'phone-error' : undefined}
                     />
-                    {errors.phone && <FieldError msg={errors.phone} />}
+                    {errors.phone && <FieldError id="phone-error" msg={errors.phone} />}
                   </div>
 
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-navy mb-1.5">
-                      Email Address <span className="text-charcoal/40 text-xs">(optional)</span>
+                      Email Address <span className="text-charcoal/65 text-xs">(optional)</span>
                     </label>
                     <input
                       id="email"
@@ -198,8 +215,9 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.email)}
                       placeholder="you@example.com"
                       aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                     />
-                    {errors.email && <FieldError msg={errors.email} />}
+                    {errors.email && <FieldError id="email-error" msg={errors.email} />}
                   </div>
 
                   {/* Service */}
@@ -216,6 +234,7 @@ export default function EnquiryPage() {
                       onChange={(e) => update('serviceRequired', e.target.value)}
                       className={fieldClass(errors.serviceRequired)}
                       aria-invalid={!!errors.serviceRequired}
+                      aria-describedby={errors.serviceRequired ? 'serviceRequired-error' : undefined}
                     >
                       <option value="" disabled>
                         Select a service
@@ -226,7 +245,7 @@ export default function EnquiryPage() {
                         </option>
                       ))}
                     </select>
-                    {errors.serviceRequired && <FieldError msg={errors.serviceRequired} />}
+                    {errors.serviceRequired && <FieldError id="serviceRequired-error" msg={errors.serviceRequired} />}
                   </div>
 
                   {/* Travel date */}
@@ -240,12 +259,14 @@ export default function EnquiryPage() {
                     <input
                       id="travelDate"
                       type="date"
+                      min={todayLocal}
                       value={form.travelDate}
                       onChange={(e) => update('travelDate', e.target.value)}
                       className={fieldClass(errors.travelDate)}
                       aria-invalid={!!errors.travelDate}
+                      aria-describedby={errors.travelDate ? 'travelDate-error' : undefined}
                     />
-                    {errors.travelDate && <FieldError msg={errors.travelDate} />}
+                    {errors.travelDate && <FieldError id="travelDate-error" msg={errors.travelDate} />}
                   </div>
 
                   {/* Vehicle preference */}
@@ -264,12 +285,13 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.vehiclePreference)}
                       placeholder="e.g. Executive SUV, sedan, or any specific vehicle you prefer"
                       aria-invalid={!!errors.vehiclePreference}
+                      aria-describedby={errors.vehiclePreference ? 'vehiclePreference-error' : undefined}
                     />
-                    <p className="mt-1 text-xs text-charcoal/50">
+                    <p className="mt-1 text-xs text-charcoal/65">
                       You're not limited to a fleet list — tell us the vehicle you'd like and we'll
                       do our best to provide it.
                     </p>
-                    {errors.vehiclePreference && <FieldError msg={errors.vehiclePreference} />}
+                    {errors.vehiclePreference && <FieldError id="vehiclePreference-error" msg={errors.vehiclePreference} />}
                   </div>
 
                   {/* Pickup */}
@@ -288,8 +310,9 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.pickupLocation)}
                       placeholder="e.g. Benin Airport"
                       aria-invalid={!!errors.pickupLocation}
+                      aria-describedby={errors.pickupLocation ? 'pickupLocation-error' : undefined}
                     />
-                    {errors.pickupLocation && <FieldError msg={errors.pickupLocation} />}
+                    {errors.pickupLocation && <FieldError id="pickupLocation-error" msg={errors.pickupLocation} />}
                   </div>
 
                   {/* Destination */}
@@ -308,8 +331,9 @@ export default function EnquiryPage() {
                       className={fieldClass(errors.destination)}
                       placeholder="e.g. Hotel in Benin City"
                       aria-invalid={!!errors.destination}
+                      aria-describedby={errors.destination ? 'destination-error' : undefined}
                     />
-                    {errors.destination && <FieldError msg={errors.destination} />}
+                    {errors.destination && <FieldError id="destination-error" msg={errors.destination} />}
                   </div>
 
                   {/* Additional info */}
@@ -319,7 +343,7 @@ export default function EnquiryPage() {
                       className="block text-sm font-medium text-navy mb-1.5"
                     >
                       Additional Information{' '}
-                      <span className="text-charcoal/40 text-xs">(optional)</span>
+                      <span className="text-charcoal/65 text-xs">(optional)</span>
                     </label>
                     <textarea
                       id="additionalInfo"
@@ -385,7 +409,7 @@ export default function EnquiryPage() {
               className="lg:col-span-1 space-y-5"
             >
               <div className="rounded-2xl bg-navy p-6 text-white">
-                <h3 className="font-heading text-lg font-bold">Prefer to talk directly?</h3>
+                <h2 className="font-heading text-lg font-bold">Prefer to talk directly?</h2>
                 <p className="mt-2 text-sm text-silver-blue leading-relaxed">
                   Reach our team right away via WhatsApp or telephone — we're ready to help plan
                   your trip.
@@ -408,7 +432,7 @@ export default function EnquiryPage() {
               </div>
 
               <div className="rounded-2xl border border-cool-grey bg-cool-grey/40 p-6">
-                <h3 className="font-heading text-base font-bold text-navy">What happens next?</h3>
+                <h2 className="font-heading text-base font-bold text-navy">What happens next?</h2>
                 <ol className="mt-4 space-y-3 text-sm text-charcoal/75">
                   {[
                     'Review and send your enquiry in WhatsApp.',
@@ -432,10 +456,10 @@ export default function EnquiryPage() {
   );
 }
 
-function FieldError({ msg }: { msg: string }) {
+function FieldError({ id, msg }: { id: string; msg: string }) {
   return (
-    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
-      <AlertCircle className="h-3.5 w-3.5" />
+    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       {msg}
     </p>
   );

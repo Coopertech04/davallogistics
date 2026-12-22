@@ -20,7 +20,7 @@ export default function Logo({ variant = 'dark', className = '' }: LogoProps) {
         <div className={`font-heading text-lg font-extrabold tracking-tight ${textColor}`}>
           Daval<span className={subColor}> Logistics</span>
         </div>
-        <div className={`text-[0.625rem] font-medium uppercase tracking-[0.18em] ${variant === 'light' ? 'text-silver-blue/80' : 'text-silver-blue'}`}>
+        <div className={`text-[0.625rem] font-medium uppercase tracking-[0.18em] ${variant === 'light' ? 'text-silver-blue/90' : 'text-charcoal/70'}`}>
           Executive Transport
         </div>
       </div>

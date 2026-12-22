@@ -16,7 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { CONTACT, whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
-import { optimizedVehicleImageUrl } from '@/lib/images';
+import { optimizedImageSrcSet, optimizedVehicleImageUrl } from '@/lib/images';
 
 const MAPS_EMBED_SRC =
   'https://www.google.com/maps?q=Benin+Airport,+Benin+City,+Edo+State,+Nigeria&output=embed';
@@ -157,7 +157,7 @@ export default function ContactPage() {
   };
 
   const inputBase =
-    'w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-silver-blue transition-colors focus:outline-none focus:ring-2 focus:ring-brand/25';
+    'w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/25';
 
   const fieldClass = (error?: string) =>
     `${inputBase} ${
@@ -172,6 +172,10 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-[#061D3A] pt-32 pb-20 text-white md:pt-40 md:pb-24">
         <img
           src={optimizedVehicleImageUrl('/Lexus/Full%20view.png', 1440)}
+          srcSet={optimizedImageSrcSet('/Lexus/Full%20view.png', [960, 1440])}
+          sizes="100vw"
+          width="1448"
+          height="1086"
           alt=""
           aria-hidden="true"
           loading="eager"
@@ -250,7 +254,7 @@ export default function ContactPage() {
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-charcoal/55">
                   {channel.title}
                 </p>
-                <p className="mt-1 break-all font-heading text-lg font-extrabold text-navy">
+                <p className="mt-1 [overflow-wrap:anywhere] font-heading text-lg font-extrabold text-navy">
                   {channel.value}
                 </p>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-charcoal/70">
@@ -342,8 +346,9 @@ export default function ContactPage() {
                       className={fieldClass(errors.fullName)}
                       placeholder="e.g. Osaro Edegbe"
                       aria-invalid={!!errors.fullName}
+                      aria-describedby={errors.fullName ? 'contact-name-error' : undefined}
                     />
-                    {errors.fullName && <FieldError msg={errors.fullName} />}
+                    {errors.fullName && <FieldError id="contact-name-error" msg={errors.fullName} />}
                   </div>
 
                   {/* Phone */}
@@ -363,8 +368,9 @@ export default function ContactPage() {
                       className={fieldClass(errors.phone)}
                       placeholder="+234 803 000 0000"
                       aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                     />
-                    {errors.phone && <FieldError msg={errors.phone} />}
+                    {errors.phone && <FieldError id="contact-phone-error" msg={errors.phone} />}
                   </div>
 
                   {/* Email */}
@@ -374,7 +380,7 @@ export default function ContactPage() {
                       className="mb-1.5 block text-sm font-semibold text-navy"
                     >
                       Email Address{' '}
-                      <span className="text-xs font-normal text-charcoal/45">(optional)</span>
+                      <span className="text-xs font-normal text-charcoal/65">(optional)</span>
                     </label>
                     <input
                       id="contact-email"
@@ -385,8 +391,9 @@ export default function ContactPage() {
                       className={fieldClass(errors.email)}
                       placeholder="you@example.com"
                       aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     />
-                    {errors.email && <FieldError msg={errors.email} />}
+                    {errors.email && <FieldError id="contact-email-error" msg={errors.email} />}
                   </div>
 
                   {/* Message */}
@@ -405,8 +412,9 @@ export default function ContactPage() {
                       className={fieldClass(errors.message)}
                       placeholder="Tell us your pickup point, destination, travel date, preferred vehicle, or any questions you have..."
                       aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     />
-                    {errors.message && <FieldError msg={errors.message} />}
+                    {errors.message && <FieldError id="contact-message-error" msg={errors.message} />}
                   </div>
                 </div>
 
@@ -470,9 +478,9 @@ export default function ContactPage() {
                   allowFullScreen
                 />
                 <div className="p-6">
-                  <h3 className="font-heading text-lg font-extrabold text-navy">
+                  <h2 className="font-heading text-lg font-extrabold text-navy">
                     Benin Airport Operations Base
-                  </h3>
+                  </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-charcoal/75">
                     {CONTACT.locationFull}
                   </p>
@@ -496,7 +504,11 @@ export default function ContactPage() {
                       '/images/Chevrolet-suburban/Side%20profile%20-%20Copy.png',
                       960,
                     )}
+                    srcSet={optimizedImageSrcSet('/images/Chevrolet-suburban/Side%20profile%20-%20Copy.png')}
+                    sizes="(min-width: 1280px) 460px, (min-width: 1024px) 40vw, calc(100vw - 2rem)"
                     alt="Daval Logistics Chevrolet Suburban executive SUV"
+                    width="1595"
+                    height="986"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-center opacity-80"
@@ -507,9 +519,9 @@ export default function ContactPage() {
                   />
                 </div>
                 <div className="p-6 pt-3">
-                  <h3 className="font-heading text-lg font-bold text-white">
+                  <h2 className="font-heading text-lg font-bold text-white">
                     Where We Operate
-                  </h3>
+                  </h2>
                   <ul className="mt-4 space-y-3 text-sm text-silver-blue">
                     <li className="flex items-start gap-3">
                       <Plane className="mt-0.5 h-4 w-4 shrink-0 text-[#5EA4F5]" aria-hidden="true" />
@@ -541,9 +553,9 @@ export default function ContactPage() {
   );
 }
 
-function FieldError({ msg }: { msg: string }) {
+function FieldError({ id, msg }: { id: string; msg: string }) {
   return (
-    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       {msg}
     </p>

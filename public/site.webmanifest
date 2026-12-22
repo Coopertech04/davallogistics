@@ -1,0 +1,16 @@
+{
+  "name": "Daval Logistics",
+  "short_name": "Daval Logistics",
+  "description": "Executive car hire, chauffeur services, Benin Airport pickup and drop-off, and private transportation in Benin City, Edo State, Nigeria.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061D3A",
+  "theme_color": "#08428C",
+  "icons": [
+    {
+      "src": "/optimized/logo-mark.png",
+      "sizes": "128x126",
+      "type": "image/png"
+    }
+  ]
+}

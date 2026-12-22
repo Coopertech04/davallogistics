@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import { CONTACT, whatsappLink, WHATSAPP_MESSAGES } from '@/lib/constants';
-import { optimizedVehicleImageUrl } from '@/lib/images';
+import { optimizedImageSrcSet, optimizedVehicleImageUrl } from '@/lib/images';
 
 const STEPS = [
   {
@@ -32,6 +32,10 @@ export default function EnquiryCTA() {
       {/* Subtle real fleet photography backdrop */}
       <img
         src={optimizedVehicleImageUrl('/Toyota-prado/Exterior-full.jpg', 1440)}
+        srcSet={optimizedImageSrcSet('/Toyota-prado/Exterior-full.jpg', [960, 1440])}
+        sizes="100vw"
+        width="4000"
+        height="3000"
         alt=""
         aria-hidden="true"
         loading="lazy"

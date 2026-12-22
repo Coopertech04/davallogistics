@@ -24,3 +24,12 @@ export function vehicleImageSrcSet(image: VehicleImage, maxWidth = Infinity): st
     .map((width) => `${optimizedVehicleImageUrl(image.src, width)} ${width}w`)
     .join(', ');
 }
+
+export function optimizedImageSrcSet(
+  source: string,
+  widths: number[] = [480, 960],
+): string {
+  return widths
+    .map((width) => `${optimizedVehicleImageUrl(source, width)} ${width}w`)
+    .join(', ');
+}

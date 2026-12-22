@@ -82,10 +82,10 @@ function FleetGallery() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h2 className="min-h-12 font-heading text-xl font-bold leading-6 text-[#071F3D]">
+                <h2 className="font-heading text-xl font-bold leading-6 text-[#071F3D] sm:min-h-12">
                   {vehicle.name}
                 </h2>
-                <p className="mt-2 min-h-[3.75rem] text-sm leading-5 text-charcoal/70">
+                <p className="mt-2 text-sm leading-5 text-charcoal/70 sm:min-h-[3.75rem]">
                   {vehicle.description}
                 </p>
                 <div className="mt-3 inline-flex items-center gap-2 self-start rounded-lg bg-cool-grey px-3 py-2 text-sm text-[#071F3D]">

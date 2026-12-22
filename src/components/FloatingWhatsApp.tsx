@@ -25,7 +25,7 @@ export default function FloatingWhatsApp() {
         className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-transform hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
       >
         <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-        <span className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20" />
+        <span className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20 motion-reduce:hidden" />
       </a>
     </div>
   );

@@ -6,29 +6,29 @@ const SOCIAL_IMAGE = `${SITE_URL}/optimized/hero/hero-1440.webp`;
 
 const PAGE_METADATA = {
   home: {
-    title: 'Executive Transport in Benin City | Daval Logistics',
+    title: 'Executive Transport & Car Hire in Benin City | Daval Logistics',
     description:
-      'Daval Logistics provides executive transport, airport transfers and private travel in Benin City, Edo State, Nigeria.',
+      'Daval Logistics provides executive car hire, chauffeur services, airport pickup and drop-off, and private transportation in Benin City, Edo State, Nigeria.',
   },
   about: {
-    title: 'About Daval Logistics | Executive Transport in Benin City',
+    title: 'About Daval Logistics | Chauffeur Services in Benin City',
     description:
-      'Learn about Daval Logistics, providing dependable executive transportation and private travel from Benin Airport in Benin City.',
+      'Learn about Daval Logistics, providing dependable executive car hire, chauffeur services, and private transportation from Benin Airport in Benin City.',
   },
   services: {
-    title: 'Airport Transfers & Private Transport | Daval Logistics',
+    title: 'Airport Pickup & Private Transportation in Benin City | Daval Logistics',
     description:
-      'Explore airport transfers, executive transport, private transportation and corporate travel in Benin City, Edo State.',
+      'Explore airport pickup and drop-off, executive car hire, chauffeur services, and private transportation in Benin City, Edo State.',
   },
   fleet: {
-    title: 'SUV & Vehicle Hire in Benin City | Daval Logistics',
+    title: 'Premium Car Rental & Executive SUVs in Benin City | Daval Logistics',
     description:
-      'Explore SUV hire and executive vehicles for airport transfers and private journeys in Benin City, Edo State.',
+      'Explore premium car rental and executive SUV hire in Benin City for Benin Airport transfers, corporate travel, and private journeys.',
   },
   enquiry: {
-    title: 'Book Airport Transfers & Private Transport | Daval Logistics',
+    title: 'Book Airport Transfers & Car Hire in Benin City | Daval Logistics',
     description:
-      'Plan executive transport, airport transfers or private travel in Benin City. Send your trip details directly to Daval Logistics on WhatsApp.',
+      'Plan executive car hire, airport pickup and drop-off, or private transportation in Benin City. Send your trip details directly to Daval Logistics on WhatsApp.',
   },
   contact: {
     title: 'Contact Daval Logistics | Benin Airport & Benin City Transport',
@@ -60,7 +60,7 @@ export default function RouteMetadata() {
               : section === 'services'
                 ? PAGE_METADATA.services
                 : PAGE_METADATA.home;
-    const canonicalPath = normalizedPath === '/' ? '/' : `${normalizedPath}/`;
+    const canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
     document.title = page.title;

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import RouteMetadata from '@/components/RouteMetadata';
 import HomePage from '@/pages/HomePage';
@@ -21,7 +21,7 @@ export default function App() {
             <Route path="/fleet" element={<FleetPage />} />
             <Route path="/enquiry" element={<EnquiryPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </Layout>

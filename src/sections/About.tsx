@@ -7,7 +7,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
-import { optimizedVehicleImageUrl } from '@/lib/images';
+import { optimizedImageSrcSet, optimizedVehicleImageUrl } from '@/lib/images';
 
 const PILLARS = [
   {
@@ -97,7 +97,11 @@ export default function About() {
                 <div className="relative aspect-[4/3] sm:aspect-[4/5]">
                   <img
                     src={optimizedVehicleImageUrl('/Lexus/Exterior%20views%203.png', 960)}
+                    srcSet={optimizedImageSrcSet('/Lexus/Exterior%20views%203.png')}
+                    sizes="(min-width: 1280px) 316px, (min-width: 1024px) 28vw, (min-width: 640px) 56vw, calc(100vw - 2rem)"
                     alt="Daval Logistics Lexus executive vehicle exterior"
+                    width="1448"
+                    height="1086"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
@@ -114,7 +118,11 @@ export default function About() {
                         '/Toyota-prado/Interior%20Dashboard.jpg',
                         960,
                       )}
+                      srcSet={optimizedImageSrcSet('/Toyota-prado/Interior%20Dashboard.jpg')}
+                      sizes="(min-width: 1280px) 220px, (min-width: 1024px) 20vw, (min-width: 640px) 40vw, 45vw"
                       alt="Toyota Prado executive dashboard and cabin"
+                      width="4000"
+                      height="3000"
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
@@ -128,7 +136,11 @@ export default function About() {
                         '/images/Chevrolet-suburban/Front%20Interior%201.jpg',
                         960,
                       )}
+                      srcSet={optimizedImageSrcSet('/images/Chevrolet-suburban/Front%20Interior%201.jpg')}
+                      sizes="(min-width: 1280px) 220px, (min-width: 1024px) 20vw, (min-width: 640px) 40vw, 45vw"
                       alt="Chevrolet Suburban spacious leather front cabin"
+                      width="4000"
+                      height="3000"
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
